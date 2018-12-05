@@ -5,7 +5,31 @@ The wiki is still in its infancy. Feel free to clone and contribute to this wiki
 
 ## Usage
 
-### Thumbnail/icon generation flags
+    thumbicocli [options] [flags] [file ...]
+
+`[file ...]`  
+Specifies one or more files or directories. Wildcards are not yet implemented, but you can use pipes to connect the standard output of builtin commands such as `WHERE` (see Examples below).
+
+### Options
+
+`-w=<px>, --width=<px>`  
+The requested width of the thumbnail/icon in pixels. The actual image may have a different width depending on the specified flags and/or the image aspect ratio. [default: 256]
+
+``-h=<px>, --height=<px>``  
+The requested height of the thumbnail/icon in pixels. The actual image may have a different height depending on the specified flags and/or the image aspect ratio. [default: 256]
+
+``-d=DIR, --outdir=DIR``  
+Directory where the thumbnails/icons will  be saved. If no value is specified, images will be saved in the directory of the source file.
+
+``-n=NAME, --outname=NAME``  
+The output file name or name template, that can contain the following placeholders: `{n}` that is replaced with the source file name, `{e}` with the source file extension, `{w}` with the image width, `{h}` with the image height.
+
+``-f, --format=value``  
+The image format of the generated thumbnails/icons: bmp, gif, jpg, png, or tiff.
+
+### Flags
+
+Thumbnail/icon generation flags used to call the [Windows API](https://docs.microsoft.com/en-us/windows/desktop/api/shobjidl_core/nf-shobjidl_core-ishellitemimagefactory-getimage):
 
 ``-rf, --ResizeToFit``  
 Shrink the bitmap as necessary to fit, preserving its aspect ratio.
