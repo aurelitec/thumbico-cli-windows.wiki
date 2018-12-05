@@ -2,6 +2,41 @@ Welcome to the Thumbico CLI wiki!
 
 The wiki is still in its infancy. Feel free to clone and contribute to this wiki, and open issues or pull requests on the main repository!
 
+
+## Usage
+
+### Thumbnail/icon generation flags
+
+``-rf, --ResizeToFit``  
+Shrink the bitmap as necessary to fit, preserving its aspect ratio.
+
+`-bs, --BiggerSizeOk`  
+Passed by callers if they want to stretch the returned image themselves. For example, if the caller passes an icon size of 80x80, a 96x96 thumbnail could be returned. This action can be used as a performance optimization if the caller expects that they will need to stretch the image.
+
+`-mo, --MemoryOnly`  
+Return the item only if it is already in memory. Do not access the disk even if the item is cached. Note that this only returns an already-cached icon and can fall back to a per-class icon if an item has a per-instance icon that has not been cached.
+
+`-io, --IconOnly`  
+Return only the icon, never the thumbnail.
+
+`-to, --ThumbnailOnly`  
+Return only the thumbnail, never the icon. Note that not all items have thumbnails, so this parameter will cause the program to fail in these cases.
+
+`-co, --InCacheOnly`  
+Allows access to the disk, but only to retrieve a cached item. This returns a cached thumbnail if it is available. If no cached thumbnail is available, it returns a cached per-instance icon but does not extract a thumbnail or icon.
+
+`-cs, --CropToSquare`  
+If necessary, crop the bitmap to a square. (Introduced in Windows 8)
+
+`-wt, --WideThumbnails`  
+Stretch and crop the bitmap to a 0.7 aspect ratio. (Introduced in Windows 8)
+
+`-ib, --IconBackground`  
+If returning an icon, paint a background using the associated app's registered background color. (Introduced in Windows 8)
+
+`-su, --ScaleUp`  
+If necessary, stretch the bitmap so that the height and width fit the given size. (Introduced in Windows 8)
+
 ## Examples
 
     thumbicocli movie.mp4
