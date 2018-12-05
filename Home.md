@@ -2,13 +2,16 @@ Welcome to the Thumbico CLI wiki!
 
 The wiki is still in its infancy. Feel free to clone and contribute to this wiki, and open issues or pull requests on the main repository!
 
+## Description
+
+Thumbico CLI is a tiny and portable command-line tool that generates and saves custom sized thumbnails or icons for any file, image, document, video, program, directory, and more. The default behavior is to generate a thumbnail. If there is no thumbnail for the specified item, Thumbico CLI saves the icon of the item. The thumbnail or icon is extracted if it is not currently cached by the Windows shell. You can decide to generate only thumbnails, or only icons, by passing the appropriate flags.
 
 ## Usage
 
     thumbicocli [options] [flags] [file ...]
 
 `[file ...]`  
-Specifies one or more files or directories. Wildcards are not yet implemented, but you can use pipes to connect the standard output of builtin commands such as `WHERE` (see Examples below).
+Specifies one or more files or directories. Wildcards are not yet implemented, but you can use pipes to connect the standard output of built-in file search or listing commands that support wildcards, such as `WHERE` or `DIR` (see Examples below).
 
 ### Options
 
